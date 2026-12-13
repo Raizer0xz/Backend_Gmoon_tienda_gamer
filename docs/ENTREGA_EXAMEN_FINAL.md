@@ -68,13 +68,16 @@ Consulte `MS_gateway_security/README.md` para los comandos exactos con variables
 
 - Frontend: 52 pruebas Vitest aprobadas en 17 archivos.
 - Cobertura frontend: 31,31 % de líneas (325/1038).
-- Build y lint React: aprobados.
+- Build, lint React y respuesta HTTP 200 del servidor Vite: aprobados.
 - Suites Java verificadas: 153 pruebas aprobadas entre los seis servicios.
-- Contextos de Usuarios, Seguridad, Productos y Pedidos aislados con H2.
-- MySQL/Eureka no estaban disponibles para validar una sesión integrada en vivo.
+- El intento de arranque de Eureka desde el depurador Java fallo durante la compilacion Maven.
+- MySQL80 y Docker Desktop estaban detenidos; MySQL (3306) y Eureka (8761) no respondian.
+- No se pudo validar una sesion integrada en vivo. Ademas, algunas pruebas de contexto registraron advertencias porque H2 no acepto DDL `engine=InnoDB`; las suites pasaron, pero eso no valida el esquema productivo MySQL.
 
 ## Documentos de entrega
 
+- [Documentacion completa del proyecto (DOCX)](./Gmoon_Documentacion_Proyecto.docx)
+- [Matrices del proyecto (Excel)](./Gmoon_Matrices_Proyecto.xlsx)
 - [ERS](./ERS_GMOON.md)
 - [Manual de usuario](./MANUAL_USUARIO_GMOON.md)
 - [API e integración](./API_E_INTEGRACION_GMOON.md)
