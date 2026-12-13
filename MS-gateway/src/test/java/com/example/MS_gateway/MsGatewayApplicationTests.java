@@ -16,7 +16,11 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(properties = "jwt.secret=test-only-gmoon-jwt-secret-not-for-production-use")
+@SpringBootTest(properties = {
+		"jwt.secret=test-only-gmoon-jwt-secret-not-for-production-use",
+		"eureka.client.enabled=false",
+		"spring.cloud.discovery.enabled=false"
+})
 class MsGatewayApplicationTests {
 
 	@Autowired
