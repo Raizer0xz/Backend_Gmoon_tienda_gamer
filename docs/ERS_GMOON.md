@@ -1,7 +1,7 @@
 # ERS - Tienda Gamer Gmoon
 
-**Version:** 1.0  
-**Estado:** Especificación para entrega académica  
+**Version:** 1.0
+**Estado:** Especificación para entrega académica
 **Sistema:** Tienda web Gmoon
 
 ## 1. Propósito y alcance
