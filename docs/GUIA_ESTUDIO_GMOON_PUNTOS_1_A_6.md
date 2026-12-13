@@ -162,6 +162,8 @@ Este documento reúne la especificación resumida, arquitectura, guía de uso, r
 - `/docs/productos/v3/api-docs`
 - `/docs/pedidos/v3/api-docs`
 
+Entregables separados: [ERS](./ERS_GMOON.md), [manual de usuario](./MANUAL_USUARIO_GMOON.md) y [API e integración](./API_E_INTEGRACION_GMOON.md).
+
 Los Swagger UI individuales se pueden abrir directamente en el puerto local de cada servicio cuando estén levantados. Los endpoints y permisos pueden evolucionar; OpenAPI y el código son la fuente del contrato vigente.
 
 ## 5. Requisitos del sistema (ERS resumida)
@@ -283,14 +285,17 @@ El Gateway obtiene el usuario real desde el JWT; el backend vuelve a consultar e
 
 | Área | Resultado de la validación actual |
 |---|---|
-| MS-seguridad | 38 pruebas dirigidas aprobadas (AuthService y AuthController) |
-| Gateway | 18 pruebas dirigidas aprobadas (JwtAuthFilter) |
-| **Backend dirigido** | **56 pruebas aprobadas, 0 fallos/errores** |
-| Frontend | 45 pruebas aprobadas en 13 archivos; build exitoso |
-| ESLint de los archivos frontend modificados | Aprobado |
-| Cobertura global frontend | 23,72 % de líneas (246/1037); el 70 % recomendado en retroalimentación anterior aún no se alcanza |
+| MS-seguridad | Suite completa Maven aprobada con contexto aislado H2 |
+| Gateway | 20 pruebas aprobadas en la última suite completa |
+| MS-productos | 45 pruebas aprobadas con contexto aislado H2 |
+| MS-pedidos | 14 pruebas aprobadas con contexto aislado H2 |
+| MS-eureka-server | 1 prueba de contexto aprobada |
+| MS-usuarios | Suite Maven aprobada con contexto aislado H2 |
+| Backend completo | 153 pruebas aprobadas entre los seis servicios |
+| Frontend | 52 pruebas aprobadas en 17 archivos; build y lint exitosos |
+| Cobertura global frontend | 31,31 % de líneas (325/1038); no alcanza el 70 % |
 
-Las suites completas anteriores del backend registraron 155 pruebas aprobadas antes de los últimos cambios EP3; no se repitieron completas en esta reanudación. La prueba manual integrada previa cubrió registro, login, catálogo, checkout, precio/stock, permisos y limpieza de datos temporales, pero no la renovación ni las vistas nuevas.
+La ejecución local no pudo validar una instalación integrada porque MySQL y Eureka no estaban disponibles. Los contextos de Productos y Pedidos se probaron con H2; esto no sustituye la prueba con MySQL ni la validación real de Flyway. La prueba integrada manual descrita anteriormente corresponde a una ejecución previa, no a esta validación.
 
 ## 7. Decisiones, pendientes y preguntas para la defensa
 

@@ -25,10 +25,22 @@ La rama `examen-final` contiene los ajustes de entrega separados de `develop`.
 ## Ejecutar pruebas
 
 ```powershell
-cd MS-usuarios
+cd MS-eureka-server
+.\mvnw.cmd test
+
+cd ..\MS-gateway
+.\mvnw.cmd test
+
+cd ..\MS-usuarios
 .\mvnw.cmd test
 
 cd ..\MS_gateway_security
+.\mvnw.cmd test
+
+cd ..\MS-productos
+.\mvnw.cmd test
+
+cd ..\MS-pedidos
 .\mvnw.cmd test
 ```
 
@@ -54,7 +66,18 @@ Consulte `MS_gateway_security/README.md` para los comandos exactos con variables
 
 ## Resultados actuales
 
-- Frontend: 46 pruebas Vitest aprobadas en 13 archivos.
-- Build React: aprobado.
-- MS-usuarios: suite Maven aprobada con contexto H2.
-- MS_gateway_security: suite Maven aprobada con contexto H2.
+- Frontend: 52 pruebas Vitest aprobadas en 17 archivos.
+- Cobertura frontend: 31,31 % de líneas (325/1038).
+- Build y lint React: aprobados.
+- Suites Java verificadas: 153 pruebas aprobadas entre los seis servicios.
+- Contextos de Usuarios, Seguridad, Productos y Pedidos aislados con H2.
+- MySQL/Eureka no estaban disponibles para validar una sesión integrada en vivo.
+
+## Documentos de entrega
+
+- [ERS](./ERS_GMOON.md)
+- [Manual de usuario](./MANUAL_USUARIO_GMOON.md)
+- [API e integración](./API_E_INTEGRACION_GMOON.md)
+- [Guía de arquitectura y defensa](./GUIA_ESTUDIO_GMOON_PUNTOS_1_A_6.md)
+- [Enlaces Postman/Swagger](./ENLACES_POSTMAN_SWAGGER_GMOON.txt)
+- [Cobertura del frontend](../../Gmoon-tienda-gamer/frontend/TESTING.md)
